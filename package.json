@@ -1,0 +1,8 @@
+{
+  "name": "znuenipause",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "bau": "node bau.mjs" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
