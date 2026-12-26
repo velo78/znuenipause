@@ -50,7 +50,7 @@ function ppHol(l){const s=l.D.ph?null:rnd(l.S.filter(s=>!s.a&&!s.res));if(!l.D.p
  else{const L=autos.filter(a=>a.typ==(l.D.bus?'bus':'auto')&&!a.tour&&!a.eins&&!a.zE&&!a.pf&&!a.bahn&&!a.gr&&!a.mob&&(l.D.bus?(a.bbT||0)<T0:a.len<2.06&&!['motorrad','roller','traktor','taxi'].includes(a.art))&&a.p>-20&&a.p<(a.h?B:T)+20&&imNetz(clamp(a.X|0,a.s[0],a.s[2]),clamp(a.Z|0,a.s[1],a.s[3]))).sort((p,q)=>nah(p)-nah(q));a=L[Math.random()*Math.min(3,L.length)|0]}
  if(!a)return;a.zE=o;zielFeld(a);if(!a.zE)return;a.weg=l.D.ph?{P:l.G.P,G:l.G,heim:1,ph:l}:{P:s.P,heim:1,park:s};if(s)s.res=a;torWende(a)}
 /* aus pfadTakt(): angekommen */
-function ppDa(a){const s=a.pf.park,i=autos.indexOf(a);if(i>=0)autos.splice(i,1);ppStell(s,a);const l=s.l;ppK(l.k).n++;if(l.D.bus){s.weg=T0+zuf(8,13);s.li=l.S.indexOf(s);a.bbT=T0+70;ppBus(s)}else ppRaus(s);ppLampen()}
+function ppDa(a){if(a.pf.park.l.D.car)return carDa(a,a.pf.park);const s=a.pf.park,i=autos.indexOf(a);if(i>=0)autos.splice(i,1);ppStell(s,a);const l=s.l;ppK(l.k).n++;if(l.D.bus){s.weg=T0+zuf(8,13);s.li=l.S.indexOf(s);a.bbT=T0+70;ppBus(s)}else ppRaus(s);ppLampen()}
 function ppPhDa(l){l.z=Math.min(PHK,(l.z||0)+1);ppK(l.k).n++;ppFuss(l,[l.G.x,l.G.z])}
 function ppGeht(s){const a=s.a,l=s.l;if(!a||s.geht)return;s.geht=1;const K_=ppK(l.k),f=l.D.mob||l.D.bus?0:Math.round([0,2,4][K_.g]+(l.D.e?5:0));if(f&&!S.frei)S.geld+=f;K_.e+=f;ppR.push({s,a,t:0})}
 function ppTakt(dt){const C=ppCache(),t=S.tag*24+(naZ?22+naZ*9:zeitV(uhr));if(ppZ!=null&&Math.abs(t-ppZ)>1.5)ppVoll(1);else if(ppZ==null)ppVoll(1);ppZ=t;

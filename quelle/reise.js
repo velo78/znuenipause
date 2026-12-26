@@ -1,0 +1,29 @@
+/* ================= Anreise in Gruppen: Reisecars fahren vor, laden aus und bleiben auf dem Carplatz stehen; Sonderzüge halten am Bahnhof ================= */
+let evAnk=[],carS=null,zugR=0;
+/* nächster Ankunftsort: erst wer gerade aussteigt, sonst verteilt */
+function evAnk1(Q){const A=evAnk[0];if(A){if(--A.n<=0)evAnk.shift();const u=zuf(-.7,.7);return{x:A.x+A.v[1]*u+zuf(-.2,.2),z:A.z+A.v[0]*u+zuf(-.2,.2),t:A.t}}let z=Q.reduce((a,q)=>a+q[0],0)*Math.random(),c=Q[0]?.[1]||[B>>1,T>>1];for(const q of Q)if((z-=q[0])<=0){c=q[1];break}return{x:c[0]+.5+zuf(-.24,.24),z:c[1]+.5+zuf(-.24,.24)}}
+/* Zufahrt eines Carplatzes: geradeaus bis zur Strasse */
+function carWeg(i,e){const[w,d]=evG(i),v=[[0,1],[1,0],[0,-1],[-1,0]][i.r],St=new Set(evRn(e)?e.P:[]),mx=i.x+(w-1)/2,mz=i.z+(d-1)/2;for(let n=0;n<2;n++){const x0=Math.floor(mx+v[0]*(w/2+.5)+(v[1]?n:0)),z0=Math.floor(mz+v[1]*(d/2+.5)+(v[0]?n:0)),P=[];for(let k=0;k<5;k++){const x=x0+v[0]*k,z=z0+v[1]*k,j=z*B+x;if(!drin(x,z)||S.z[j]||blk[j]||unterG[j])break;if(code[j]==1){if(St.has(j)||zuS(strI(x,z)))break;P.unshift([x,z]);return{str:[x,z],P,v}}if(![0,4,5].includes(code[j]))break;P.unshift([x,z])}}return null}
+const carBox=(i,n)=>evPkt(i,-1.3+n*1.3,-.1);
+function evSetzCar(e){const F_=evFelder(e),[cx,cz]=evC(e);let best=null,bs=1e9;for(let r=0;r<4;r++){const[w,d]=evG({t:'cars',r});for(let x=Math.max(1,cx-30);x<Math.min(B-w,cx+30);x++)for(let z=Math.max(1,cz-30);z<Math.min(T-d,cz+30);z++){const l=Math.hypot(x+w/2-cx,z+d/2-cz),s=l<7?20-l:l;if(s>=bs)continue;let g=1;for(let a=0;a<w&&g;a++)for(let b=0;b<d&&g;b++)if(!F_.ok(x+a,z+b))g=0;const i={t:'cars',x,z,r};if(!g||!carWeg(i,e))continue;bs=s;best=i}}if(best)(e.inf=e.inf||[]).push(best);return best}
+/* Reisecar: niedriger Bug, grosse Scheiben, Gepäckklappen */
+const CARF=['#ffffff','#2f6fa8','#c8452f','#1f8a78','#f0b93a','#6a4c93'];
+function carForm(n){const g=new Geo(),f=CARF[n%6],h=n%6?'#ffffff':'#d5352a';g.b(0,.06,0,3.05,.42,.9,f,.05);g.b(-.02,.46,0,2.98,.4,.86,'#1f2a36',.05);g.b(-.02,.84,0,2.94,.1,.86,f,.04);g.b(-.3,.93,0,1.1,.07,.5,'#dfe4e8',.02);for(const s of[-1,1]){g.b(-.2,.2,s*.452,2.3,.05,.01,h);for(let k=0;k<4;k++)g.b(-1.1+k*.62,.48,s*.434,.03,.36,.01,f)}g.b(1.49,.16,0,.05,.12,.8,'#3a4048',.01);for(const z of[-.33,.33]){g.b(1.52,.24,z,.02,.08,.14,'#fff3c4');g.b(-1.53,.24,z,.02,.08,.12,'#d5352a')}for(const x of[-.95,1])for(const z of[-.4,.4])g.z(x,.02,z,.17,.17,.12,'#22262c',12,[Math.PI/2,0,0]);return g.fertig()}
+function carNeu(){if(!neuFahr('bus',false))return null;const a=autos.at(-1);a.m.geometry.dispose();a.m.geometry=carForm(Math.random()*6|0);a.car=1;a.v=3.6;return a}
+const carZaehl=e=>evN(e,'cars')*3;
+const carWegAlle=()=>{if(carS)for(const s of carS.L){if(s.a){const i=autos.indexOf(s.a);if(i>=0)autos.splice(i,1);ppR=ppR.filter(r=>r.a!=s.a);ppWeg(s.a)}}carS=null;evAnk=[];zugR=0};
+function carAuf(s){const a=s.a;a.zE=s.w.str;zielFeld(a);if(!a.zE)return false;a.weg={P:s.P,heim:1,park:s};torWende(a);return true}
+/* aus ppDa(): der Car steht auf dem Platz, die Türen gehen auf */
+function carDa(a,s){const i=autos.indexOf(a);if(i>=0)autos.splice(i,1);s.a=a;s.ph='da';ppStell(s,a);a.m.position.set(s.x,.17,s.z);a.m.rotation.y=s.wi;a.w=s.wi;evAnk.push({x:s.x+s.v[0]*2.2,z:s.z+s.v[1]*2.2,v:s.v,n:[12,18,24][GS]??16,t:'steigt aus dem Reisecar'});bildNeu=3}
+function reiseTakt(dt){const e=evHeut().find(e=>evBauT(e)>0),t=zeitV(uhr);if(!e||naZ){if(carS)carWegAlle();return}if(carS&&carS.e!==e)carWegAlle();
+ if(!carS){const L=[];for(const i of(e.inf||[]).filter(i=>i.t=='cars')){const w=carWeg(i,e);if(!w)continue;for(let n=0;n<3;n++){const[x,z]=carBox(i,n),f=w.P.at(-1),seit=[w.v[0]?f[0]:x-.5,w.v[0]?z-.5:f[1]];L.push({l:{k:'car',D:{car:1},S:[]},w,x,z,v:w.v,wi:Math.atan2(w.v[1],-w.v[0]),P:[...w.P.slice(0,-1),seit,[x-.5,z-.5]],R:[...w.P.slice(0,-1),seit],m:[seit[0]+.5,seit[1]+.5],str:w.str,ph:'frei'})}}const n=L.length;/* verteilt auf die Zeit bis zum letzten Start */const von=e.h-1.9,bis=evRn(e)?e.h+rnZu(e)*(rnHN(e)-1)/rnHN(e)-1.3:e.h-.9;L.forEach((s,i)=>s.t=von+(Math.max(bis,e.h-1.1)-von)*(n<2?0:i/(n-1)));carS={e,L,z:e.opt?.zug?[e.h-.95,...(evRn(e)&&rnHN(e)>2?[e.h+rnZu(e)*.35]:[e.h-.2])]:[],ab:0,zab:0}}
+ const ende=e.h+evD(e)-.25,L=carS.L;if(t>ende&&evAnk.length)evAnk=[];
+ for(const s of L){if(s.ph=='frei'&&t>=s.t&&t<ende-.6&&!L.some(o=>o!=s&&o.ph=='kommt'&&T0-o.t0<5)){s.a=carNeu();s.t0=T0;if(!s.a||!carAuf(s)){if(s.a){wegF(s.a);s.a=null}s.ph=(s.v2=(s.v2||0)+1)>4?'aus':'frei';s.t=t+.05;continue}s.ph='kommt'}
+  if(s.ph=='kommt'){/* Umleitung, Stau oder neu gebaute Strasse: nach einer Weile steht er einfach da */if(!autos.includes(s.a)){s.ph='frei';s.a=null;s.t=t+.05}else if(T0-s.t0>45&&!s.a.pf)carDa(s.a,s);else if(!s.a.pf&&!s.a.weg)carAuf(s)}
+  if(s.ph=='da'&&t>ende&&T0>carS.ab){carS.ab=T0+3;s.ph='weg';s.geht=1;ppR.push({s,a:s.a,t:0})}
+  if(s.ph=='weg'){const a=s.a||s.b;s.b=a;if(a&&autos.includes(a)&&!a.pf&&(a.p<-8||a.p>(a.h?B:T)+8)){wegF(a);s.b=null;s.ph='aus'}}}
+ for(let i=0;i<carS.z.length;i++)if(t>=carS.z[i]){carS.z.splice(i--,1);if(t<ende)zugR++}if(e.opt?.zug&&!carS.zab&&t>ende+.1){carS.zab=1;zugR=1}
+ /* Sonderzug hält */for(const z of zuege)if(z.p==-999){z.sda=0;if(zugR>0)z.w=Math.min(z.w,1)}else if(zugR>0&&z.h>5&&z.hf&&!z.sda){zugR--;z.sda=1;const h=bhfAlle().find(h=>h[6]==z.hf);if(!h)continue;const[x,y]=hausTuer(h);if(!carS.zab)evAnk.push({x:x+.5,z:y+.5,v:[0,1],n:[18,28,40][GS]??24,t:'kommt mit dem Sonderzug an'});tipp(carS.zab?'Der Sonderzug für die Heimreise steht bereit':`Ein Sonderzug bringt Gäste: ${e.n}`,2800)}}
+/* so viele kommen noch in Gruppen, für sie bleibt Platz frei */
+const reiseOffen=()=>carS&&!carS.zab?carS.L.filter(s=>['frei','kommt'].includes(s.ph)).length*18+(carS.z.length+zugR)*26+evAnk.reduce((a,q)=>a+q.n,0):0;
+const carAb=()=>(carS?.L||[]).filter(s=>s.ph=='da').map(s=>[7,[Math.floor(s.x+s.v[0]*2.3),Math.floor(s.z+s.v[1]*2.3)]]);

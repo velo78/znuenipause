@@ -1,0 +1,22 @@
+/* ================= Wiederholen und Vorlagen: die Anordnung bleibt erhalten =================
+   e.wdh Tage bis zum nächsten Mal, S.evv [{id,a,n,…}] gespeicherte Anlässe */
+const WDH=[[0,'einmalig'],[7,'jede Woche'],[14,'alle 2 Wochen'],[JAHR,'jedes Jahr']],wdhT=w=>WDH.find(q=>q[0]==w)?.[1]||'';
+const wdhWahl=(w,att)=>`<div class="gseg eng">${WDH.map(([k,n])=>`<button ${att}="${k}" aria-pressed="${(w||0)==k}">${n}</button>`).join('')}</div>`;
+/* alles, was die Planung ausmacht, ohne Ergebnis und Tagesdaten */
+const evKopie=e=>JSON.parse(JSON.stringify(Object.fromEntries(['a','n','h','d','pr','c','P','r','k','ven','opt','inf','wdh'].filter(k=>e[k]!==undefined).map(k=>[k,e[k]]))));
+/* Wurde inzwischen etwas dorthin gebaut, rückt der Stand an den nächsten freien Ort */
+function evPruef(e){const L=e.inf||[],weg_=[];e.inf=[];for(const i of L){const F_=evFelder(e),[w,d]=evG(i);let g=1;for(let a=0;a<w&&g;a++)for(let b=0;b<d&&g;b++)if(!F_.ok(i.x+a,i.z+b))g=0;g?e.inf.push(i):weg_.push(i)}for(const i of weg_)evSetz(e,i.t);return weg_.length}
+const evBesetzt=t=>evAlle().some(q=>q.tag==t&&!q.erg)||anlassFest(t).some(q=>q.h&&q.id!='wmarkt');
+function evFolge(e){if(!e.wdh)return null;let t=Math.max(S.tag+1,e.tag+e.wdh);for(let k=0;k<6&&evBesetzt(t);k++)t++;const n={...evKopie(e),id:(evRn(e)?'r':'e')+t+(Math.random()*1e4|0),tag:t};if(evRn(n)){const k=RNP[n.pr??1];if(!S.frei&&S.geld<k){chron('fest',`Für die nächste Ausgabe von ${e.n} fehlt das Preisgeld`,{});return null}if(!S.frei)S.geld-=k;(S.renn=S.renn||[]).push(n)}else(S.evt=S.evt||[]).push(n);chron('fest',`${n.n} findet wieder statt, ${rnTagT(t)}`,{});return n}
+/* ---------- Vorlagen ---------- */
+const evVorl=e=>(S.evv||[]).find(v=>v.a==e.a&&v.n==e.n);
+function evMerk(e){const v={...evKopie(e),id:'v'+(Date.now()%1e8)},i=(S.evv=S.evv||[]).findIndex(q=>q.a==e.a&&q.n==e.n);i>=0?S.evv[i]={...v,id:S.evv[i].id}:S.evv.push(v);if(S.evv.length>12)S.evv.shift();speichern();attSag(i>=0?'Vorlage aktualisiert':'Gespeichert. Du findest den Anlass unter «Anlass planen»')}
+const evVorlHtml=()=>S.evv?.length?`<h3>Gespeichert</h3>${S.evv.map(v=>`<div class="kv2"><button class="ke" data-vl="${v.id}"><span><b>${v.n}</b><small>${evArt(v).n}, ${v.inf?.length||0} Bauten${v.wdh?', '+wdhT(v.wdh):''}</small></span></button><button data-vx="${v.id}" aria-label="${v.n} löschen">✕</button></div>`).join('')}`:'';
+function evVorlKlick(){$('mehr').onclick=ev=>{const b=ev.target.closest('[data-vl],[data-vx]');if(!b)return;if(b.dataset.vx){S.evv=S.evv.filter(v=>v.id!=b.dataset.vx);speichern();b.closest('.kv2').remove();return}const v=S.evv.find(v=>v.id==b.dataset.vl);$('dlg').close();setTimeout(()=>evWieder(v))}}
+const evWieder=e=>evRn(e)?rnTermin({a:e.a,P:e.P.map(i=>[i%B,i/B|0]),k:e.k,r:e.r},evKopie(e)):evTermin(e.a,e.c,platzH(...e.c),evKopie(e));
+/* Vorlage auf den neuen Anlass übertragen */
+function evNimm(e,V){if(V)Object.assign(e,{ven:V.ven||{},opt:V.opt,inf:V.inf});if(e.inf)evPruef(e);else evAuto(e);return e}
+/* Absagen: bei Serien nur dieses Mal oder ganz */
+function evAbsagen(r){const weg_=()=>{S.renn=(S.renn||[]).filter(q=>q!=r);S.evt=(S.evt||[]).filter(q=>q!=r);if(rnIch==r.id)rnIch=null;speichern()};if(!r.wdh){weg_();kaR=null;return kalB()}kalZu();zeig(r.n,`Findet statt: ${wdhT(r.wdh)}.`,[{l:'Nur dieses Mal absagen',h:1,f(){const n=evFolge(r);weg_();setTimeout(()=>kalZeig('kom',n))}},{l:'Serie beenden',f(){weg_();setTimeout(()=>kalZeig('kom'))}},{l:'Zurück',f:()=>setTimeout(()=>kalZeig('kom',r))}])}
+const evSerie=e=>`<h3>Wiederholen</h3>${wdhWahl(e.wdh,'data-l="wdh" data-v')}<p class="kl_">${e.wdh?'Nach dem Anlass wird er von selbst wieder angesetzt, mit derselben Anordnung.':'Mit einer Wiederholung bleibt die Anordnung für das nächste Mal erhalten.'}</p><div class="kkn"><button data-l="merk">${evVorl(e)?'Vorlage aktualisieren':'Anordnung als Vorlage speichern'}</button></div>`;
+const evAnreise=e=>`<h3>Anreise</h3><div class="kv"><b>Reisecars</b><small>Drei Cars pro Platz, sie bleiben bis zum Schluss stehen. ${chf(EVI.cars[3])} pro Platz</small><div class="gseg">${[0,1,2,3].map(n=>`<button data-l="opt" data-v="car" data-k="${n}" aria-pressed="${evN(e,'cars')==n}">${n?n*3:'keine'}</button>`).join('')}</div></div>${bahnFehlt()?'':`<div class="kq"><span>Sonderzüge<small>${chf(600)}</small></span><button class="kan" data-l="opt" data-v="zug" aria-pressed="${!!e.opt?.zug}">${e.opt?.zug?'Ja':'Nein'}</button></div>`}`;
