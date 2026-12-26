@@ -1,5 +1,5 @@
 /* ---------- Spielstand, Karte und Bauregeln ---------- */
-const $=i=>document.getElementById(i),KEY='schulhaus3',TAG=90,JAHR=24;
+const $=i=>document.getElementById(i),KEY='schulhaus3',TAG=150,JAHR=24;
 const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)),rnd=a=>a[Math.random()*a.length|0],zuf=(a,b)=>a+Math.random()*(b-a);
 const chf=n=>(n<0?'−':'')+'CHF '+String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+$)/g,"'");
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -52,7 +52,7 @@ function strDazu(r,haupt,tu){const[o,c,d,u0,u1]=achse(r),bau=(p,q)=>o?[c,p,d,q]:
 /* Ein Stück aus einer Strasse schneiden: a bis b entlang der Strasse */
 function strSchnitt(i,a,b){const s=S.str[i],r=s.r,h=r[2]-r[0]>=r[3]-r[1],u0=h?r[0]:r[1],u1=h?r[2]:r[3],o=[];const zu_=(p,q)=>q-p>1||S.str.every((t,k)=>k==i||!(h?t.r[0]<=p&&t.r[2]>=q&&t.r[1]<=r[1]&&t.r[3]>=r[3]:t.r[1]<=p&&t.r[3]>=q&&t.r[0]<=r[0]&&t.r[2]>=r[2]));if(a-u0>=2&&zu_(u0,a-1))o.push([u0,a-1]);if(u1-b>=2&&zu_(b+1,u1))o.push([b+1,u1]);S.str.splice(i,1,...o.map(([p,q],k)=>({...s,n:s.n,r:h?[p,r[1],q,r[3]]:[r[0],p,r[2],q],tram:0,tu:(s.tu||[]).filter(t=>t[0]>=p&&t[1]<=q)})));return Math.max(0,Math.min(b,u1)-Math.max(a,u0)+1)}
 /* Strassentypen nach Schweizer Signalisation */
-const zuS=i=>S.spiel.includes(i)||S.fgz.includes(i),TYP=['50','t30','vstr','bz','fgz','spiel'],strTyp=i=>S.spiel.includes(i)?'spiel':S.fgz.includes(i)?'fgz':S.bz.includes(i)?'bz':S.vstr.includes(i)&&S.t30.includes(i)?'vstr':S.t30.includes(i)?'t30':'50';
+const zuS=i=>evStr.has(i)||S.spiel.includes(i)||S.fgz.includes(i),TYP=['50','t30','vstr','bz','fgz','spiel'],strTyp=i=>S.spiel.includes(i)?'spiel':S.fgz.includes(i)?'fgz':S.bz.includes(i)?'bz':S.vstr.includes(i)&&S.t30.includes(i)?'vstr':S.t30.includes(i)?'t30':'50';
 const hauptS=i=>!!S.str[i]?.h,strName=i=>S.str[i]?.n||'Strasse';
 /* Wald pflanzen und Bach anlegen */
 function baueWald(x0,z0,x1,z1){const a=Math.min(x0,x1),b=Math.max(x0,x1),c=Math.min(z0,z1),d=Math.max(z0,z1),n=[];for(let x=a;x<=b;x++)for(let z=c;z<=d;z++)if(cod(x,z)==0&&leerF(x,z)&&!S.g[ix(x,z,0)])n.push(ix(x,z,0));const k=n.length*WALDK;return{w:b-a+1,h:d-c+1,k,f:n.length?geldF(k):'Wald braucht freie Wiese',bau(){S.wf=S.wf.filter(i=>!n.includes(i));S.wl.push(...n);zahle(k)}}}
