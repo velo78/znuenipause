@@ -10,7 +10,7 @@ Object.assign(ANL,{
  wasser:{n:'Hochwasser',tag:-1,ueb:1,h:13.4,d:3.6,q:.15,form:'damm',nurE:1,t:'hilft am Bach mit Sandsäcken',x:'Der Bach steigt. Feuerwehr, Werkhof und Freiwillige bauen einen Damm.',w:'Der Damm am Bach hat gehalten, viele haben mitgeholfen'},
  kuh:{n:'Kuh auf Abwegen',tag:-1,ueb:1,h:9.8,d:3.2,q:0,form:'kuh',x:'Eine Kuh spaziert durch den Ort.',w:'Die Kuh ist nach ihrem Ausflug wieder auf der Weide'}});
 for(const k in ANL)ANL[k].id=k;
-var ergM=null,ergK_='',ergC=null,ergL=[],ergR_=null,ergT=0,ergSa=0;
+var ergM=null,ergK_='',ergC=null,ergL=[],ergR_=null,ergSa=0;
 const ergAn=k=>{const a=anHeut().find(a=>a.id==k);if(!a?.o)return null;const t=zeitV(uhr);return!naZ&&t>=a.h&&t<a.h+a.d?a:null},ergU=a=>clamp((zeitV(uhr)-a.h)/a.d,0,1);
 /* Was möglich ist, und wann das Nächste kommt */
 function ergTag(){const t=S.tag+1;if(S.ergN==null)S.ergN=S.tag;if(S.tag<S.ergN||(W.einw||0)<40||anlassAm(t).filter(a=>a.id!='wmarkt').length||S.apl?.[t])return;const we=wEnd(t),L=[['strfest',we?3:1],['konzert',2],['rennen',we?3:1],['strom',2],['kuh',1.6],['flohm',we?2:.3],['wasser',saison()!=2&&dammP()?2.2:0]].filter(e=>e[1]&&!(S.ergV||[]).includes(e[0]));let z=Math.random()*L.reduce((a,e)=>a+e[1],0),k=null;for(const e of L)if((z-=e[1])<=0){k=e[0];break}if(!k)return;(S.apl=S.apl||{})[t]=[k];S.ergV=[k,...(S.ergV||[])].slice(0,3);S.ergN=t+2+(Math.random()*3|0)}

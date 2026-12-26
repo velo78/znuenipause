@@ -17,7 +17,7 @@ function szenario(k){const Z=SZEN[k],[vx,vz]=Z.ver;startkarte(Z.karte);S.sz=k;S.
  S.d=S.d.filter(i=>!(raumAn(i.x,i.z,i.e||0)&&Z.ohne.includes(i.t)));let n=0;for(const q of Object.keys(S.k))if(S.k[q]=='f'&&n++%2)delete S.k[q];
  for(const id in S.r)Object.assign(S.r[id],{alt:1,w:{gang:'#b5ab8e',treppe:'#b0a78c'}[S.r[id].t]||'#b7a981',b:{klasse:'linogruen',gang:'beton',wc:'schach'}[S.r[id].t]||S.r[id].b});S.fass='#b3a88b';S.dachc='#6b5b50';
  merke();S.frei=0;S.kids=Z.kids;S.geld=Z.geld}
-const ETAP=[{z:50,k:60000},{z:60,k:90000},{z:72,k:0}],etap=()=>ETAP[Math.min(2,S.et||0)];
+const ETAP=[{z:50,k:60000},{z:60,k:90000},{z:72,k:0}];
 const anfStand=()=>({schule:Math.round(W.m.schule),weg:Math.round(W.m.weg),quartier:Math.round(W.m.quartier),leben:Math.round(W.m.leben),kids:S.kids});
 function losSz(k,frei=0){archiv();szenario(k);ladeWelt();if(frei)S.frei=1;S.anf=anfStand();S.anf.start={a:S.kids/Math.max(1,W.einzug)+.02,z:W.zufrieden};bewerte();hud();speichern();const[a,b,c,d]=KA.ps;K.d=cam.aspect<1?66:50;K.x=B/2;K.z=T/2+2}
 /* ---------- Schulhaus: sanieren und neu bauen ---------- */
@@ -50,5 +50,5 @@ function aufstocken(){const e=E,[a,b,c,d]=KA.ps;let best=null,p=1e9;for(let x=a-
 const archivL=()=>{try{const L=JSON.parse(localStorage.getItem(KEY+'_archiv'))||[],v=localStorage.getItem(KEY+'_vorher');if(v){L.push({S:JSON.parse(v)});localStorage.setItem(KEY+'_archiv',JSON.stringify(L));localStorage.removeItem(KEY+'_vorher')}return L}catch{return[]}};
 const archivSp=L=>{while(L.length>6)L.shift();for(;;)try{localStorage.setItem(KEY+'_archiv',JSON.stringify(L.map(e=>({...e,S:ortKurz(e.S)}))));return true}catch{if(!L.length)return false;L.shift()}};
 function archiv(){if(S.netz){nzMerk();ortSp(S);return}if(S.d.length<12||S.tag<2&&!alt.length)return;const L=archivL();L.push({S:JSON.parse(JSON.stringify(S))});archivSp(L)}
-const archName=s=>(s.sz&&SZEN[s.sz]?SZEN[s.sz].n:KARTE[s.karte]?.n||'Schule');
-function archivZeig(){const L=archivL();zeig('Frühere Schulen','Die jetzige Schule wird dabei aufbewahrt.',[...L.map((e,i)=>({l:archName(e.S),s:`Schuljahr ${e.S.jahr}, Tag ${(e.S.tag-1)%JAHR+1}, ${e.S.kids} Kinder`,f(){const j=JSON.parse(JSON.stringify(S));if(!ladeStand(e.S))return tipp('Diese Schule lässt sich nicht laden',2200,1);L.splice(i,1);L.push({S:j});archivSp(L);ladeWelt();speichern();tipp(archName(S)+' geladen',2200)}})).reverse(),{l:'Schliessen'}])}
+
+

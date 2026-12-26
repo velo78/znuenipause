@@ -53,7 +53,7 @@ function haus3d(){for(const o of bauteile)weg(o);bauteile=[];const add=o=>{baute
   if(t.e+1==E){q(1,0,.86,.86,HE+.055,.012,GE);{const[x,z]=P(1,0),[a,b]=P(1,1);pfeil3(add,x,y0+HE+.072,z,Math.atan2(x-a,z-b),1,.8)}q(0,.47,.9,.04,HE+.48,.05,HD);for(const o of[-.4,0,.4])q(o,.47,.03,.03,HE+.05,.44,'#fff')}}
  if(g.p.length)add(netz(g.fertig(),matt));if(gl.p.length)add(netz(gl.fertig(),glas,false,false));
  if(ap.length){const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(ap,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(au,2));add(netz(G,ao,false,false))}
- if(dach){dachBau(add);gesDach(add);gesFass(add)}arealBau(add);torBild(add);ppBild(add);
+ if(dach){dachBau(add);gesDach(add);gesFass(add)}arealBau(add);torBild(add);ppBild(add);wegBild(add);vbSchild(add);
  /* Fussgängerstreifen, Brücken, Blumenwiese, Wald auf der Karte */
  const M=new Geo();for(const i of S.zb){const x=i%B,z=i/B|0,r=rectAn(KA.str,x,z);if(!r)continue;const h=r[2]-r[0]>=r[3]-r[1];for(const u of[.25,.75])h?M.b(x+.5,.012,z+u,.92,.012,.28,'#ffd23e'):M.b(x+u,.012,z+.5,.28,.012,.92,'#ffd23e')}
  for(const i of S.br){const x=i%B+.5,z=(i/B|0)+.5,r=rectAn(KA.bach,i%B,i/B|0);if(!r)continue;const h=r[2]-r[0]>=r[3]-r[1];for(let k=0;k<7;k++){const u=-.6+k*.2,y=.1+Math.cos(u*2)*.08;h?M.b(x,y-.06,z+u,.86,.06,.17,k%2?HO:'#cf9a5a'):M.b(x+u,y-.06,z,.17,.06,.86,k%2?HO:'#cf9a5a')}for(const s of[-.42,.42]){h?M.b(x+s,.5,z,.05,.05,1.3,HD):M.b(x,.5,z+s,1.3,.05,.05,HD);for(const u of[-.58,0,.58])h?M.b(x+s,.0,z+u,.06,.54,.06,HD):M.b(x+u,.0,z+s,.06,.54,.06,HD)}}

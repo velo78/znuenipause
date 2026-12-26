@@ -2,7 +2,7 @@
    S.ges {L:[Fall], da:[schon erzählt], alt:[{n,t,d,i}], w: ab wann etwas Neues beginnt}
    Fall {k, d Beginn, r:{A,B,C} Personen, o:{Schritt:[x,z]}, n Schritt, w: davon weiss die eigene Figur, l letzter Fortschritt, x Notizen}
    Niemand muss etwas entscheiden: ohne die eigene Figur gehen die Fälle nach ein paar Tagen selber aus. */
-var gesM=null,gesT=0,gesH=0,gesK='';
+var gesM=null,gesH=0,gesK='';
 const gesN=id=>persVon(id)?.n||'jemand',gesV=id=>persVon(id)?.voll||'jemand',gesF=(a,b,n)=>{const k=PAI(a,b);S.fr=S.fr||{};S.fr[k]=clamp((S.fr[k]??20)+n,-30,100)|0;FI=null};
 const GES={
 velo:{n:'Das verschwundene Velo',an:r=>`Das Velo von ${gesN(r.A)} ist verschwunden`,aus:r=>`Das Velo von ${gesN(r.A)} ist wieder da. ${gesN(r.B)} hatte es verwechselt`,q:'dem Velo',A:'erw',B:'erw',C:'alle',st:[

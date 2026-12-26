@@ -1,7 +1,7 @@
 const schein=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({transparent:true,opacity:.42,depthWrite:false}));schein.visible=false;schein.renderOrder=3;sz.add(schein);
 /* Pfeil, der in Richtung +z zeigt */
 const pfeilG=(()=>{const s=new THREE.Shape();[[-.13,-.5],[.13,-.5],[.13,.02],[.36,.02],[0,.5],[-.36,.02],[-.13,.02]].forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));const g=new THREE.ShapeGeometry(s);g.rotateX(-Math.PI/2);g.rotateY(Math.PI);return g})();
-const pfeil=(g,x,y,z,w,f,s=1)=>{const m=new M4().makeRotationY(w).scale(new V3(s,1,s));m.setPosition(x,y,z);g.add(pfeilG.clone(),f,m)};
+
 const pfeilT=['#ffffff','#ffd046'].map(c=>new THREE.MeshBasicMaterial({color:lin(c),depthTest:false,transparent:true,opacity:.95})),pfeilR=new THREE.MeshBasicMaterial({color:lin('#1d2733'),depthTest:false,transparent:true}),pfeil3=(add,x,y,z,w,i,s)=>{for(const[m,k,o]of[[pfeilR,1.22,4],[pfeilT[i],1,5]]){const a=new THREE.Mesh(pfeilG,m);a.position.set(x,y,z);a.rotation.y=w;a.scale.set(s*k,1,s*k);a.renderOrder=o;a.userData.fest=1;add(a)}};
 const pfeilM=new THREE.Mesh(pfeilG,new THREE.MeshBasicMaterial({color:lin('#ffd046'),depthTest:false,transparent:true}));pfeilM.scale.set(2,1,2);pfeilM.renderOrder=6;pfeilM.visible=false;sz.add(pfeilM);
 const GUT=new THREE.Color('#35b46b').convertSRGBToLinear(),SCH=new THREE.Color('#e33b2e').convertSRGBToLinear();

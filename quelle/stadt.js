@@ -37,7 +37,7 @@ function wachsen(){if(!W.hq)return;let n=0,neu_='';const L=KA.haus.map((h,i)=>[h
 const hausN=h=>/\d/.test(h[6])?h[6]:'Haus '+h[6],grund=i=>{const d=W.hd[i];return[[d.ruhe,'zu viel Verkehr'],[d.gr+.15,'kein Grün'],[d.la+.2,'kein Laden in der Nähe'],[d.oe+.35,'kein Bus'],[1-d.nah,'Lärm vom Gewerbe']].sort((a,b)=>a[0]-b[0])[0][1]};
 /* ---------- Häuser zeichnen: in Stücken von 16 Feldern, beim Bauen flach gelegt ---------- */
 const hausCache=new Map();let hausM=[],hausY=1,hausZ=1;
-const flach=()=>hausZ<1||hausY<.98;
+
 /* Sammelt fertige Formen und schreibt sie am Schluss in einem Zug in den Speicher der Grafikkarte */
 class Summe{constructor(){this.l=[];this.n=0}
  fertig(){const N=this.n,p=new Float32Array(N),n=new Float32Array(N),f=new Float32Array(N);let o=0;for(const[q,x,y,c,s]of this.l){const P=q.p,Q=q.n;f.set(q.c,o);for(let i=0;i<P.length;i+=3,o+=3){const a=P[i],b=P[i+2],d=Q[i],e=Q[i+2];p[o]=x+a*c+b*s;p[o+1]=P[i+1];p[o+2]=y-a*s+b*c;n[o]=d*c+e*s;n[o+1]=Q[i+1];n[o+2]=-d*s+e*c}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(n,3));g.setAttribute('color',new THREE.BufferAttribute(f,3));return g}}

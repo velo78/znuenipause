@@ -1,5 +1,5 @@
 /* ================= Verkehr: Strassennetz, Fahrzeuge, Kreisel, Ampeln, Tram ================= */
-const strB=()=>KA.str,liegt=s=>s[2]-s[0]>=s[3]-s[1],schmalS=s=>liegt(s)?s[3]==s[1]:s[2]==s[0],eigenS=()=>false,rich=()=>0,sperrZeit=()=>false,zuJetzt=si=>zuS(si);
+const strB=()=>KA.str,liegt=s=>s[2]-s[0]>=s[3]-s[1],schmalS=s=>liegt(s)?s[3]==s[1]:s[2]==s[0],rich=()=>0,sperrZeit=()=>false,zuJetzt=si=>zuS(si);
 /* ---------- Verkehrsnetz: Kreuzungen, Kanten und Wege durch das Quartier ---------- */
 const SEITE=(s,h,dir)=>h?(dir>0?'E':'W'):(dir>0?'S':'N');
 let KANTEN=[],ENDEN=[];
@@ -22,7 +22,7 @@ let taxiAlt=new Map();
 /* Lärm: Menge mal Strassentyp. Sehr volle Strassen werden kaum noch lauter */
 const laermK=e=>{const s=S.str[e.si],t=strTyp(e.si),x=e.last<1?e.last:1+(e.last-1)*.3;return x*(s.ab?.75:{50:1,t30:.6,vstr:.5,bz:.42,spiel:.2,fgz:.2}[t]??1)*(s.fb?.6:1)*(1-.18*cargoK)*(1-elK())*chLaerm(s)};
 let W0={};const bhfDa=()=>Object.values(S.ca||{}).some(c=>c.t=="bhf")||KA.haus.some(h=>h.eigen?.t=="bhf");
-function verkehrL(){W0={bhf:bhfDa()};W.hst=hstNeu();const jahr=(1+.05*Math.min(5,S.jahr-1)+.1*(S.et||0))*sgr().v,anteil=clamp(S.kids/Math.max(1,KA.haus.reduce((a,h)=>a+h[5],0)),0,1),mass=1-cargoK*.12-(W0.bhf&&S.bahn.length?.14:S.bahn.length?.04:0)-(veloK||0)*.2-Math.min(2,tramN())*.1-(oevK||0)*.2-teilK()-busK(),OD=(KA.od||[['W','E',1]]).map(o=>[o[0],o[1],o[2]*jahr*mass]);for(const e of KANTEN){e.last=0;e.art={d:0,l:0,t:0}}let zu_=0,ges=0;
+function verkehrL(){W0={bhf:bhfDa()};W.hst=hstNeu();const jahr=(1+.05*Math.min(5,S.jahr-1)+.1*(S.et||0))*sgr().v,anteil=clamp(S.kids/Math.max(1,KA.haus.reduce((a,h)=>a+h[5],0)),0,1),mass=1-cargoK*.12-(W0.bhf&&S.bahn.length?.14:S.bahn.length?.04:0)-(veloK||0)*.2-Math.min(2,tramN())*.1-(oevK||0)*.2-teilK()-busK(),OD=(KA.od||[['W','E',1]]).concat(vbOD()).map(o=>[o[0],o[1],o[2]*jahr*mass]);for(const e of KANTEN){e.last=0;e.art={d:0,l:0,t:0}}let zu_=0,ges=0;
  const H_=KA.haus.map(h=>{const[a,b]=hausTuer(h);let best=null,d=9;for(let x=a-4;x<=a+4;x++)for(let z=b-4;z<=b+4;z++)if(cod(x,z)==1){const l=Math.abs(x-a)+Math.abs(z-b);if(l<d){d=l;best=[x,z]}}if(!best)return null;const si=strI(...best);return{e:kanteAn(si,liegt(strB()[si])?best[0]+.5:best[1]+.5),m:h.st<0?.5:(WOHN[h.eigen?.t]?.v??(WOHN[h.eigen?.t]?.hh?WOHN[h.eigen.t].hh.length*.5:undefined))??(h.typ=='l'?7:h.typ=='g'?16:h[5])*(cargoK&&(h.typ=='l'||h.typ=='g')?1-.45*cargoK:1),h}});
  const st=W.tore?.length?W.tore[0]:ortM();let sE=null,sd=1e9;for(let i=0;i<B*T;i++)if(code[i]==1){const l=Math.abs(i%B-st%B)+Math.abs((i/B|0)-(st/B|0));if(l<sd){sd=l;sE=i}}const sK=sE!=null?kanteAn(strI(sE%B,sE/B|0),liegt(strB()[strI(sE%B,sE/B|0)])?sE%B+.5:(sE/B|0)+.5):null;
  const R_=5;for(let r=0;r<R_;r++){for(const e of KANTEN)e.neu=0;for(const[a,b,q]of OD){ges+=q/R_;for(const[x,y]of[[a,b],[b,a]]){const D=feldN(tore_(y),'auto');let s=-1,m=1e8;for(const t of tore_(x))if(D[t]<m){m=D[t];s=t}if(s<0||m>9e5){zu_+=q/R_/2;continue}flussVon(s,D,q/R_/2)}}

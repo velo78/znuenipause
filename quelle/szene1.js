@@ -1,5 +1,5 @@
 /* ---------- 3D-Szene ---------- */
-const cv=$('feld'),ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=.93;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;ren.shadowMap.autoUpdate=false;
+const cv=$('feld'),ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});ren.outputEncoding=THREE.sRGBEncoding;ren.debug.checkShaderErrors=false;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=.93;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;ren.shadowMap.autoUpdate=false;
 const sz=new THREE.Scene();sz.background=new THREE.Color('#bfe3f5').convertSRGBToLinear();sz.fog=new THREE.Fog(sz.background,95,185);
 const cam=new THREE.PerspectiveCamera(27,1,1,260);
 const hemi=new THREE.HemisphereLight(lin('#e6f2ff'),lin('#c7b38f'),.62);sz.add(hemi);const sonne=new THREE.DirectionalLight(lin('#ffe9c2'),2.05);sonne.castShadow=true;sonne.shadow.mapSize.set(2048,2048);sonne.shadow.bias=-.0006;sonne.shadow.normalBias=.03;const sc=sonne.shadow.camera;sc.left=-21;sc.right=21;sc.top=19;sc.bottom=-19;sc.near=1;sc.far=110;sz.add(sonne,sonne.target);

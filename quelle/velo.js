@@ -1,5 +1,5 @@
 /* ================= Velos: Ständer benutzen, Rennvelogruppen ================= */
-/* So weit weg stellen die Leute ihr Velo ab */const VELOR=t=>({velo:18,velo2:22,velo4:26,velod:30,velost:42})[t]||14;let rackC=new Map(),orteV=[];
+/* So weit weg stellen die Leute ihr Velo ab */const VELOR=t=>({velo:18,velo2:22,velo4:26,velod:30,velost:42})[t]||14;let rackC=new Map();
 let rackL=null,rackM=null,rackT=0;const parkt=new Map();/* Mensch -> {r,s} Ständer und Platz */
 const rackNeu=()=>{rackL=null};
 const rackFrei=(x,z)=>{if(!drin(x,z))return false;const i=z*B+x;return(code[i]==0||code[i]==5)&&!S.z[i]&&!WEGG.has(S.g[i])&&!beiF(x,z,0).length&&!blk[i]&&!neb(x,z)&&!vwG.has(i)};

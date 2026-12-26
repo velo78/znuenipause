@@ -4,7 +4,7 @@ Object.assign(EIN,{logi:'x_halle',stud:'v_ein',wkhof:'q_buero',gewh:'q_laden_',p
 const kisteF=(g,x,y,z,s=.3,f='#c99a68')=>{g.b(x,y,z,s,s*.8,s,f,.01);g.b(x,y+s*.8,z,s*.22,.006,s,'#e9d2a4')},
  regF=(g,w,h,n,f,z=-.3)=>{for(const x of[-w/2,w/2])g.b(x,0,z,.05,h,.36,f);for(let i=0;i<n;i++)g.b(0,.05+i*(h-.1)/(n-.4),z,w,.04,.36,ME)},
  raxF=(g,x,z,r=.17)=>g.z(x,r,z,r,r,.1,'#22262c',12,[Math.PI/2,0,0]),
- GBP='#ffcc00',kamF=(g,x,z)=>{for(let i=0;i<3;i++){const a=i*2.094;g.b(x+Math.cos(a)*.18,0,z+Math.sin(a)*.18,.04,.75,.04,MD,0,[Math.sin(a)*.28,0,-Math.cos(a)*.28*-1])}g.b(x,.74,z,.26,.24,.46,'#22262c',.03);g.z(x,.85,z+.28,.08,.1,.14,'#3a4048',12,[Math.PI/2,0,0]);g.b(x+.02,.99,z-.05,.05,.12,.22,MD);g.k(x+.1,1,z+.2,.025,'#ff3b30')};
+ GBP='#ffcc00';
 Object.assign(DING,{
  /* ---------- Post und Logistik ---------- */
  x_schalt:{n:'Postschalter',k:1200,w:3,d:1,kat:'i',raum:['x_halle'],posten:[0,-.36],f(g){g.b(0,0,.12,2.9,.62,.46,GBP,.03);g.b(0,.62,.12,3,.05,.56,WE,.02);for(const x of[-.95,.95]){g.b(x,.67,.05,.4,.28,.04,'#22262c');g.b(x-.42,.67,.15,.24,.06,.24,ME)}g.b(0,.67,.28,.04,.5,.04,ME);g.b(0,1.45,-.05,1.5,.26,.06,GBP,.02);g.b(0,1.5,-.015,1.0,.05,.01,RO);for(const x of[-.7,.7])g.b(x,.67,-.05,.03,.8,.03,ME)}},

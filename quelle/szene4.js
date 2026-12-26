@@ -1,7 +1,7 @@
 /* Tiere picken und schlendern */
 function tiere(){for(const m of dingM){if(!DING[m.art].tier)continue;const WT=m.weit||(m.weit=m.liste.map(weiteT));m.liste.forEach((i,j)=>{const[x,z]=mitte(i),p=i.id*1.7,h=m.art=='huhn'||m.art=='ente',R_=WT[j],w=T0*(h?.35:.18)*(R_>.5?.42/R_*1.7:1)+p,b=Math.sin(w*3+p);m.setMatrixAt(j,new M4().makeRotationFromEuler(new THREE.Euler(h&&b>.3?.45*Math.abs(Math.sin(T0*7+p)):0,Math.atan2(Math.cos(w)*.8,-Math.sin(w*1.3)),0)).setPosition(x+Math.sin(w)*R_,.02+(h?Math.max(0,Math.sin(T0*9+p))*.02:0),z+Math.cos(w*1.3)*R_))});m.instanceMatrix.needsUpdate=true}}
 /* Jahreszeiten: je sechs Tage */
-const SAISON=['Spätsommer','Herbst','Winter','Frühling'],saison=()=>((S.tag-1)%JAHR)/(JAHR/4)|0;let saiI=-1;
+const saison=()=>((S.tag-1)%JAHR)/(JAHR/4)|0;let saiI=-1;
 const flocken=(()=>{const p=[];for(let i=0;i<900;i++)p.push(Math.random()*44-22,Math.random()*18,Math.random()*44-22);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));const m=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:.13,transparent:true,opacity:.9}));m.frustumCulled=false;m.visible=false;sz.add(m);return m})();
 function wetter(dt){const s=saison();if(s!=saiI){saiI=s;uS.value=schneeT()?1:0;uH.value=s==1?1:0;wieseM.map=schneeT()?wieseM.schnee:wieseM.gras;wieseM.color.set(s==1?'#f0e2a8':s==2&&!SCHN?'#e6dfb4':'#ffffff');wieseM.needsUpdate=true;sonne.color.copy(lin(['#ffe9c2','#ffd9a0','#eaf0ff','#fff1d2'][s]));sonne.intensity=[2.05,1.95,1.5,2.05][s];schattenNeu();lichtF=9;flocken.visible=schneeT()&&!calm}if(flocken.visible){flocken.position.set(K.x,0,K.z);const a=flocken.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)-dt*(1.2+i%5*.25);if(y<0)y+=18;a.setY(i,y);a.setX(i,a.getX(i)+Math.sin(T0+i)*dt*.25)}a.needsUpdate=true}}
 /* ---------- Kamera ---------- */
@@ -10,10 +10,12 @@ function kamera(dt=1){if(K.zw!=null){const e=K.zw-K.w;K.w+=e*Math.min(1,dt*7);if
 
 function treffer(cx,cy){const r=cv.getBoundingClientRect();strahl.setFromCamera({x:(cx-r.left)/r.width*2-1,y:-(cy-r.top)/r.height*2+1},cam);const p=new V3();return strahl.ray.intersectPlane(ebene,p)?p:null}
 /* Grafikstufen: 0 flüssig, 1 ausgewogen, 2 schön. Ohne eigene Wahl sucht sich das Spiel die passende */
-const GRAF=[{n:'Flüssig',px:1,sm:1024,fps:30},{n:'Ausgewogen',px:1.5,sm:2048,fps:60},{n:'Schön',px:2,sm:4096,fps:60}];let GW='auto',GS=matchMedia('(pointer:coarse)').matches?1:2;try{const g=JSON.parse(localStorage.getItem('schulhaus_grafik')||'null');if(g){GW=g.w;GS=clamp(g.s|0,0,2)}}catch{}
+const GRAF=[{n:'Flüssig',px:1,sm:1024,fps:60},{n:'Ausgewogen',px:1.5,sm:2048,fps:60},{n:'Schön',px:2,sm:4096,fps:60}];let GW='auto',GS=matchMedia('(pointer:coarse)').matches?1:2;try{const g=JSON.parse(localStorage.getItem('schulhaus_grafik')||'null');if(g){GW=g.w;GS=clamp(g.s|0,0,2)}}catch{}
 let fz=[],fzW=2;function grafik(s,w){GS=s;if(w!=null)GW=w;try{localStorage.setItem('schulhaus_grafik',JSON.stringify({w:GW,s:GS}))}catch{}const g=GRAF[GS],m=Math.min(g.sm,ren.capabilities.maxTextureSize);ren.shadowMap.type=s==2?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;sz.traverse(o=>{if(o.material)o.material.needsUpdate=true});sonne.shadow.mapSize.set(m,m);if(sonne.shadow.map){sonne.shadow.map.dispose();sonne.shadow.map=null}fz=[];fzW=2;mass();schattenNeu()}
-function leistung(ms){if(GW!='auto'||ms>300||GS==0)return;fz.push(ms);if(fz.length<45)return;const m=fz.sort((a,b)=>a-b)[25];fz=[];if(fzW-->0)return;if(m>25)grafik(GS-1)}
-function mass(){bildNeu=3;const r=cv.parentNode.getBoundingClientRect();if(!r.width||!r.height)return;ren.setPixelRatio(Math.min(GRAF[GS].px,devicePixelRatio||1));ren.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.fov=cam.aspect<1?33:27;cam.updateProjectionMatrix()}
+let pxF=1,pxGut=0;/* Bildschärfe gleitend: lieber kurz etwas weicher als ruckeln */
+const pxSetz=f=>{f=clamp(f,.62,1);if(Math.abs(f-pxF)<.02)return false;pxF=f;mass();return true};
+function leistung(ms){if(GW!='auto'||ms>300||document.hidden)return;fz.push(ms);if(fz.length<40)return;const m=fz.sort((a,b)=>a-b)[24];fz=[];if(fzW-->0)return;if(m>21){pxGut=0;if(!pxSetz(pxF-(m>32?.2:.12))&&GS>0){pxF=.85;grafik(GS-1)}}else if(m<17.6&&pxF<1&&++pxGut>(pxHalt*4+5)){pxGut=0;pxHalt++;pxSetz(pxF+.12)}}let pxHalt=0;
+function mass(){bildNeu=3;const r=cv.parentNode.getBoundingClientRect();if(!r.width||!r.height)return;ren.setPixelRatio(Math.min(GRAF[GS].px,devicePixelRatio||1)*(GW=='auto'?pxF:1));ren.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.fov=cam.aspect<1?33:27;cam.updateProjectionMatrix()}
 let bildNeu=3;
 /* Vorschaubilder der Gegenstände */
 /* Vorschaubilder entstehen erst, wenn man sie braucht, der Rest nach und nach im Hintergrund */
