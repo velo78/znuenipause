@@ -38,11 +38,11 @@ function liefTakt(){const I=S.ich;if(!I?.lf||I.snap)return;if(liefA&&autos.inclu
 /* ---------- Bus: nur von Haltestelle zu Haltestelle ---------- */
 const busZiel=(t,ab)=>{const z=dingN(['hst','halt'],t[0]+.5,t[1]+.5,24);return z&&(!ab||z.id!=ab.id)?z:null},busZu=()=>naZ||ichZeit()>.6&&ichZeit()<5.2;
 /* ---------- Hintergrundmusik: ruhig, wird laufend neu gespielt ---------- */
-let musAn=1,mG=null,mT=0,mS=0,mL=0;try{musAn=+(localStorage.getItem('schulhaus_musik')??1)}catch{}
+const MLAUT=1.7;let musAn=1,mG=null,mT=0,mS=0,mL=0;try{musAn=+(localStorage.getItem('schulhaus_musik')??1)}catch{}
 const MAK=[[0,4,7,11],[9,12,16,19],[5,9,12,16],[7,11,14,17],[4,7,11,14],[9,12,16,21],[2,5,9,12],[7,12,14,17]],MPEN=[0,2,4,7,9,12,14,16,19];
-const musUm=()=>{musAn=musAn?0:1;try{localStorage.setItem('schulhaus_musik',musAn)}catch{}if(musAn&&!tonAn)tonUm();if(mG)mG.gain.setTargetAtTime(musAn?.5:.0001,AC.currentTime,.3)};
+const musUm=()=>{musAn=musAn?0:1;try{localStorage.setItem('schulhaus_musik',musAn)}catch{}if(musAn&&!tonAn)tonUm();else tonKanal();if(musAn)tonWecken();if(mG)mG.gain.setTargetAtTime(musAn?MLAUT:.0001,AC.currentTime,.3)};
 function mTon(f,t,l,v,typ,an){const o=AC.createOscillator(),g=AC.createGain();o.type=typ;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+an);g.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(g);g.connect(mG);o.start(t);o.stop(t+l+.05)}
-function musTakt(){if(!AC||AC.state!='running'||!musAn||!tonAn)return;if(!mG){mG=AC.createGain();mG.gain.value=.5;const b=AC.createBiquadFilter();b.type='lowpass';b.frequency.value=2400;mG.connect(b);b.connect(tM);mT=AC.currentTime+.6}if(mT<AC.currentTime-1)mT=AC.currentTime+.2;while(mT<AC.currentTime+.9){const nacht=naZ||zeitV(uhr)>20.5,bt=nacht?.62:.48,gr=nacht?196:220,A=MAK[(mS>>3)%8],F_=n=>gr*2**(n/12),s=mS&7;/* zwei Teile spielen, einen Teil Pause */const pau=(mS>>6)%4==3;
+function musTakt(){if(!AC||AC.state!='running'||!musAn||!tonAn)return;if(!mG){mG=AC.createGain();mG.gain.value=MLAUT;const b=AC.createBiquadFilter();b.type='lowpass';b.frequency.value=3600;mG.connect(b);b.connect(tM);mT=AC.currentTime+.6}if(mT<AC.currentTime-1)mT=AC.currentTime+.2;while(mT<AC.currentTime+.9){const nacht=naZ||zeitV(uhr)>20.5,bt=nacht?.62:.48,gr=nacht?196:220,A=MAK[(mS>>3)%8],F_=n=>gr*2**(n/12),s=mS&7;/* zwei Teile spielen, einen Teil Pause */const pau=(mS>>6)%4==3;
  if(!s){for(const n of A.slice(0,3))mTon(F_(n),mT,bt*8.6,.032,'sine',1.1);mTon(F_(A[0]-12)*(F_(A[0]-12)<105?2:1),mT,bt*6,.05,'triangle',.05)}
  if(!pau){if([0,3,6].includes(s)||s==5&&Math.random()<.4)mTon(F_(A[[0,2,3,1][(mS+(s>>1))&3]]+12),mT,1.5,.034,'triangle',.012);if(Math.random()<(nacht?.12:.26)&&s%2==0){mL=clamp(mL+(Math.random()*5|0)-2,0,8);mTon(F_(MPEN[mL]+12),mT+(Math.random()<.2?bt/2:0),1.9,.045,'sine',.015)}}
  mT+=bt;mS++}}
