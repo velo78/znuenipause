@@ -24,6 +24,7 @@ function autoPlan(){const I=S.ich,q=ichP(),t=ichZeit(),da=ichDaheim(),spaet=naZ|
  /* Waschen */if(I.s<38){if(da&&autoDing(/w_dusche|w_wanne/))return;if(!da&&I.s<22)return autoHeim()}
  /* Was unten gerade angeboten wird: Tier, Fest, Geburtstag */const C=ichChips().filter(c=>/füttern$|hinaus$|Geburtstag feiern|Mitfeiern|Mitlaufen|Zuhören|Mitfahren|Sandsäcke|leuchten/.test(c.l)&&(!/hinaus$/.test(c.l)||W_<.35));if(C[0]&&I.e>25)return C[0].f();
  const fe=!ichIn&&I.e>30&&anHeut().find(a=>a.o&&a.h&&!a.ueb&&ERGM[a.form]&&t>a.h-.2&&t<a.h+a.d-.6&&I.mit?.[a.id]!=S.tag);if(fe&&!raumAn(ichF.x|0,ichF.z|0,ichF.e)){const c=ichFeldNah(fe.o.x+(fe.o.w>>1),fe.o.z+fe.o.d,0,4,ix(ichF.x|0,ichF.z|0,ichF.e));if(c&&Math.hypot(c[0]-ichF.x,c[1]-ichF.z)>2)return ichGeh(c[0]+.5,c[1]+.5,0)}
+ if(!ichIn||da)if(garAuto())return;
  /* Leute treffen */if(I.g<70&&W_<.55||W_<.14){const p=autoLeute(wo?30:13);if(p)return ichHin(p)}
  /* Daheim: lesen, Musik, aufs Sofa */if(ichIn&&(da&&Math.random()<.62||!da&&W_<.4)&&autoDing(/./,autoL))return;
  if(ichIn&&!da)return ichRaus();if(t>20.3&&!da)return autoHeim();return autoAusflug()}
@@ -33,7 +34,7 @@ function autoAusflug(){const I=S.ich,t=ichZeit(),c=!ichIn&&ichCa();if(c&&PROG[c.
  if(!ichIn&&Math.random()<.4){const f=ichF,L=S.d.filter(i=>(i.e||0)==f.e&&(NU[i.t]||DING[i.t].sitz)&&!raumAn(i.x,i.z,i.e||0)&&Math.hypot(i.x-f.x,i.z-f.z)<22&&!(ICHPR[i.t]>I.b-20)&&(!NU[i.t]||nuOk(f,i))),i=rnd(L);if(i){ichDing(i);if(f.weg||f.nu||f.nuK)return}}
  if(Math.random()<.6&&autoZiel(z=>PROG[z.h.ct]&&!['spital','prax','polizei','feuer','wkhof','gem_','logi'].includes(z.h.ct)&&!zuT(z.h.ct)&&z.h.ca!=autoOrt&&I.b>PROG[z.h.ct][1]+25))return;
  return autoRaus(()=>{const f=ichF;for(let n=0;n<8;n++){const c=ichFeldNah(clamp((f.x+zuf(-18,18))|0,0,B-1),clamp((f.z+zuf(-18,18))|0,0,T-1),0,3,ix(f.x|0,f.z|0,f.e));if(c&&code[c[1]*B+c[0]]!=1&&ichGeh(c[0]+.5,c[1]+.5,0,null,1))return}})}
-function autoTakt(dt){if(document.body.classList.contains('auto')!=autoAn())document.body.classList.toggle('auto',autoAn());if(!autoAn()||!tempo||zugF||$('dlg').open)return;const f=ichF;
+function autoTakt(dt){if(document.body.classList.contains('auto')!=autoAn())document.body.classList.toggle('auto',autoAn());if(!autoAn()||!tempo||zugF||fer||garQ||$('dlg').open)return;const f=ichF;
  if(ichR){if((autoT-=dt)<0){autoT=zuf(2.2,3.6);autoRede()}return}
  if(offenP){if((autoO+=dt)>3){autoO=0;const L=[...document.querySelectorAll('#aktion .chips button')];L.length?rnd(L.slice(0,2)).click():zuP()}return}autoO=0;
  if(ichT||ichProg||ichZiel||ichNach||f.nu||f.weg||f.steig||f.pfad||f.fort||f.nuK&&(f.nuKz=(f.nuKz||0)+dt)<8)return;f.nuKz=0;if(ichSi&&ichSi.T<9)return;if((autoT-=dt)>0)return;autoT=zuf(1,2.8);try{autoPlan()}catch(e){console.error('auto',e.message)}}

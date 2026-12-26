@@ -80,7 +80,7 @@ const offR=r=>!!r&&!!RAUM[S.r[r]?.t]?.offen;
 const seiten=(x,z,d)=>d?[[x-1,z],[x,z]]:[[x,z-1],[x,z]];
 const istWand=(x,z,d)=>{const[a,b]=seiten(x,z,d);return raumAn(...a)!=raumAn(...b)};
 const cod=(x,z)=>drin(x,z)?code[ix(x,z,0)]:9,plotAn=(x,z)=>drin(x,z)&&!!plot[ix(x,z,0)];
-const wieseAn=(x,z)=>{const c=cod(x,z);return c==0||c==4};
+const wieseAn=(x,z)=>{const c=cod(x,z);return(c==0||c==4)&&!(S.gar&&garAn(x,z))};
 /* Treppen: S.tr = [{x,z,q,e}] verbindet Stock e mit e+1. Grundfläche 2 x 3, q = Seite des Zugangs: 0 Süden, 1 Osten, 2 Norden, 3 Westen.
    U-Treppe: links hinauf, Podest, rechts weiter. Auf jedem Stock ist die vordere Reihe frei */
 const trZ=(t,u,v)=>[[t.x+u,t.z+2-v],[t.x+2-v,t.z+u],[t.x+u,t.z+v],[t.x+v,t.z+u]][t.q],trAlle=t=>[0,1].flatMap(u=>[0,1,2].map(v=>trZ(t,u,v))),trLoch=t=>[[0,1],[0,2],[1,1],[1,2]].map(([u,v])=>trZ(t,u,v));
