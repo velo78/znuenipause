@@ -59,4 +59,4 @@ function hausBau(){for(const m of hausM){sz.remove(m);m.geometry.dispose()}hausM
  for(const k in st){const m=netz(st[k].fertig(),mAus);m.userData.fl=+k.split('_')[2]||0;m.scale.y=hausH(m.userData.fl);sz.add(m);hausM.push(m)}bildNeu=4}
 /* Offene Dächer: hohe Häuser ducken sich, damit man den Überblick behält */
 let duckY=0;const duckF=()=>dach?0:1,hausH=fl=>hausY*(fl>2?1+((2+(fl-2)*.12)/fl-1)*duckY:1),hofB=h=>WOHN[h.eigen?.t]?.typ=='n';
-function hausTakt(dt){const dz=duckF();if(hausY==hausZ&&duckY==dz)return;const t_=Math.min(1,dt*9);duckY+=(dz-duckY)*t_;if(Math.abs(duckY-dz)<.01)duckY=dz;hausY+=(hausZ-hausY)*t_;if(Math.abs(hausY-hausZ)<.01)hausY=hausZ;for(const m of hausM)m.scale.y=hausH(m.userData.fl);bildNeu=3}
+function hausTakt(dt){const dz=duckF();if(hausY==hausZ&&duckY==dz)return;const t_=Math.min(1,dt*9);duckY+=(dz-duckY)*t_;if(Math.abs(duckY-dz)<.01)duckY=dz;hausY+=(hausZ-hausY)*t_;if(Math.abs(hausY-hausZ)<.01)hausY=hausZ;for(const m of hausM)m.scale.y=hausH(m.userData.fl);if(hausY==hausZ&&duckY==dz||duckY>dz)schattenNeu();bildNeu=3}

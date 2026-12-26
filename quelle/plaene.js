@@ -3,8 +3,20 @@
    Freie Pläne: 'raum x.z.w.t' je Etage, T = Treppe */
 function stapel(R,mehr){const n=Math.max(...R.map(r=>r[1]=='G'?0:r.length-1)),W_=Math.max(...R.filter(r=>r[1]!='G').map(r=>zeile(r[1]).reduce((a,q)=>a+q.w,0))),et=e=>{const L=[];let v=0;for(const r of R){if(r[1]=='G'){const a=e&&W_>8?2:0;L.unshift(['gang',a,v,W_-2-a,2]);if(a)L.push(['wc',0,v,2,2]);if(e<n-1)L.unshift(['T',W_-2,v])}else{let u=0;for(const q of zeile(r[1+e]||'')){if(q.t!='_'&&!(e&&W_>8&&q.t=='wc'&&q.k))L.push([q.t,u,v+q.k,q.w,r[0]-q.k]);u+=q.w}}v+=r[0]}return L};return planAus([W_,R.reduce((a,r)=>a+r[0],0)],Array.from({length:n},(_,e)=>et(e)),mehr)}
 const freiP=(g,...E_)=>planAus(g,E_.map(s=>s.split(' ').map(q=>{const m=/^(\w+?)(\d+)\.(\d+)(?:\.(\d+)\.(\d+))?$/.exec(q);return[m[1],+m[2],+m[3],+m[4],+m[5]]})));
-function planAus(g,E_,mehr){return{g,et:E_.length,bau(r,t,x,z){for(const[e,L]of E_.entries()){for(const q of L)if(q[0]=='gang')r('gang',x+q[1],z+q[2],x+q[1]+q[3]-1,z+q[2]+q[4]-1,e);for(const q of L)if(q[0]=='T')t(e,x+q[1],z+q[2],2);for(const q of L)if(q[0]!='gang'&&q[0]!='T')r(q[0],x+q[1],z+q[2],x+q[1]+q[3]-1,z+q[2]+q[4]-1,e)}},...mehr}}
+function planAus(g,E_,mehr){return{g,et:E_.length,bau(r,t,x,z){for(const[e,L]of E_.entries()){for(const q of L)if(q[0]=='gang')r('gang',x+q[1],z+q[2],x+q[1]+q[3]-1,z+q[2]+q[4]-1,e);for(const q of L)if(q[0]=='T'||q[0]=='Z')t(e,x+q[1],z+q[2],q[0]=='T'?2:0);for(const q of L)if(q[0]!='gang'&&q[0]!='T'&&q[0]!='Z')r(q[0],x+q[1],z+q[2],x+q[1]+q[3]-1,z+q[2]+q[4]-1,e)}},...mehr}}
 const PLANE={
+ c_camp_fam:freiP([22,16],'t_platz0.0.14.7 t_pool_14.0.8.6 t_spass0.7.17.6 t_wiese17.6.5.4 wc17.10.3.3 Z20.10 t_sani_0.13.14.3 t_rez14.13.8.3','gang16.13.6.3 bistro10.13.6.3'),
+ c_camp_high:freiP([24,17],'t_glamp_0.0.16.8 t_pool_16.0.8.6 t_glamp_0.8.10.6 t_platz10.8.7.6 t_spa17.6.7.5 wc17.11.5.3 Z22.11 t_sani_0.14.7.3 t_tech7.14.7.3 t_rez14.14.10.3','gang16.14.8.3 bistro9.14.7.3'),
+ c_bad:freiP([14,15],'badh0.0.8.10 bistro8.0.6.6 duschr8.6.4.4 Z12.6 umkl4.10.10.5 badein0.10.4.5','gang4.10.10.2 lehrb4.4.8.6 sauna4.12.6.3 badtech10.12.4.3'),
+ c_bad_kl:freiP([12,11],'lehrb0.0.8.6 duschr8.0.2.6 badtech10.0.2.3 Z10.3 umkl4.6.8.5 badein0.6.4.5','gang4.6.8.2 bistro4.8.8.3'),
+ c_ebad:freiP([21,15],'badh0.0.11.10 spass11.0.10.7 duschr11.7.8.3 Z19.7 umkl6.10.15.5 badein0.10.6.5','gang6.10.15.2 lehrb2.4.9.6 sauna11.4.8.6 bistro6.12.8.3 badtech14.12.7.3'),
+ c_see:freiP([15,13],'l_ufer0.0.15.7 l_wiese0.7.8.6 l_gard8.7.5.3 Z13.7 l_ein8.10.4.3 l_kiosk12.10.3.3','gang12.10.3.3 bistro8.7.4.6'),
+ c_see_gr:freiP([22,13],'l_ufer0.0.15.7 l_wiese15.0.7.7 l_wiese0.7.14.6 l_gard14.7.6.3 Z20.7 l_ein14.10.4.3 l_kiosk18.10.4.3','gang18.10.4.3 bistro14.7.4.6'),
+ c_zoo:freiP([18,14],'y_geh0.0.13.9 y_heim13.0.5.5 y_trop13.5.5.4 y_streich0.9.9.5 y_vet9.9.4.5 y_ein13.9.5.5'),
+ c_zoo_gr:freiP([28,14],'y_geh0.0.28.9 y_streich0.9.12.5 y_heim12.9.4.5 y_trop16.9.4.5 y_ein20.9.4.5 bistro24.9.4.5'),
+ c_camp:freiP([18,13],'t_platz0.0.18.7 t_wiese0.7.6.6 t_spass6.7.5.6 t_sani_11.7.5.3 Z16.7 wc11.10.3.3 t_rez14.10.4.3','gang14.10.4.3 bistro11.7.3.6'),
+ c_bhf:freiP([20,13],'z_perron0.0.20.4 z_kiosk_2.4.4.5 z_halle6.4.8.5 gang14.7.4.2 Z14.4 wc16.4.2.3','gang6.7.12.2 z_reise6.4.4.3 o_warte10.4.4.3 bistro2.4.4.5'),
+ c_bhf_gr:freiP([28,16],'z_perron0.0.28.5 z_kiosk_2.5.6.6 z_halle8.5.10.6 gang18.8.8.3 Z18.5 wc20.5.6.3','gang8.8.18.3 z_reise8.5.10.3 bistro2.5.6.6 dozent20.5.6.3'),
  c_spital:stapel([[5,'o_op:5 o_unters:4 o_unters:3','o_bett:4 o_bett:4 o_geburt:4','o_bett:4 o_bett:4 h_pflege:4'],[2,'G'],[4,'o_warte:4 o_empf:6 wc:2-','dozent:3 o_unters:4 o_bett:3 wc:2-','bistro:6 dozent:4 wc:2-']]),
  c_spital_praxis:stapel([[4,'o_unters:4 o_unters:4','o_bett:4 dozent:4'],[2,'G'],[4,'o_empf:3 o_warte:3 wc:2-','h_pflege:3 dozent:3 wc:2-']]),
  c_spital_gr:stapel([[5,'o_op:5 o_op:5 o_unters:4 o_geburt:4','o_bett:5 o_bett:5 o_bett:4 o_geburt:4','o_bett:5 o_bett:5 h_pflege:4 dozent:4'],[2,'G'],[5,'o_warte:5 o_empf:6 bistro:5 wc:2-','o_unters:4 o_unters:4 o_bett:4 o_bett:4 wc:2-','o_bett:4 o_bett:4 dozent:4 h_stube:4 wc:2-']]),

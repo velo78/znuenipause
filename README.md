@@ -4,7 +4,9 @@ Ein kleines Aufbau- und Lebensspiel aus der Schweiz: Schule und Ort bauen, den M
 
 ## Spielen
 
-`index.html` über einen Webserver oder GitHub Pages öffnen. Es braucht keine Installation und kein Konto.
+**https://velo78.github.io/znuenipause/**
+
+Es braucht keine Installation und kein Konto. Über «Zum Home-Bildschirm» im Browser lässt sich das Spiel wie eine App ablegen, danach läuft es auch ohne Internet.
 
 Gespeichert wird im Browser. Unter **Menü → Spielstände** lässt sich ein Ort als Datei sichern und auf einem anderen Gerät laden.
 
