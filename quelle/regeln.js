@@ -1,5 +1,5 @@
 /* ---------- Spielstand, Karte und Bauregeln ---------- */
-const $=i=>document.getElementById(i),KEY='schulhaus3',TAG=150,JAHR=24;
+const $=i=>document.getElementById(i),KEY='schulhaus3',TAG=240,JAHR=24;
 const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)),rnd=a=>a[Math.random()*a.length|0],zuf=(a,b)=>a+Math.random()*(b-a);
 const chf=n=>(n<0?'−':'')+'CHF '+String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+$)/g,"'");
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
