@@ -19,7 +19,7 @@ dichteKarte('alt4',{n:'Altstadt',saat:1291,F:5,alt:1,ps:[14,13,28,24],od:[['W','
  dach:'sattel',dachc:'#a5533c',fass:'#f3e3c4',farben:['#e8cfa0','#e3b98e','#d8c7a8','#cfd6c0','#e9d9bf','#dca58a','#c8b79c','#f0e4cf'],daecher:['#a5533c','#8f4a38','#b0614a','#7d4537'],x:'Enge Gassen aus dem Mittelalter, Läden im Erdgeschoss und Durchgangsverkehr mittendurch.'});
 /* ---------- Schwierigkeit, Haltestellen, Haus-Eigenschaften ---------- */
 const SG=[{n:'Gemütlich',e:1.4,v:.8},{n:'Normal',e:1,v:1},{n:'Knifflig',e:.78,v:1.25}],sgr=()=>SG[S.sg??1];
-const hstNeu=()=>S.d.filter(i=>i.t=='hst').map(i=>{for(let r=1;r<4;r++)for(const[a,b]of[[r,0],[-r,0],[0,r],[0,-r]]){const x=i.x+a,z=i.z+b,si=cod(x,z)==1?strI(x,z):-1;if(si>=0)return{si,p:(liegt(KA.str[si])?x:z)+.5,x:i.x,z:i.z,i}}return null}).filter(Boolean);
+const hstNeu=()=>S.d.filter(i=>i.t=='hst').concat(bbDing()).map(i=>{for(let r=1;r<4;r++)for(const[a,b]of[[r,0],[-r,0],[0,r],[0,-r]]){const x=i.x+a,z=i.z+b,si=cod(x,z)==1?strI(x,z):-1;if(si>=0)return{si,p:(liegt(KA.str[si])?x:z)+.5,x:i.x,z:i.z,i}}return null}).filter(Boolean);
 const abK=h=>h.eigen?0:Math.round((6000+h[5]*2200+(h.hoch||1)*2600+(h.typ=='g'?9000:0))/500)*500;
 let oevK=0;
 /* Wohnqualität jedes Hauses: Ruhe, Grün, Laden, Bus und sicherer Schulweg */

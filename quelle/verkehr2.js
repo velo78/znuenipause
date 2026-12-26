@@ -64,7 +64,7 @@ Object.assign(DING,{
  c_velo:{n:'Leihvelo-Station',k:900,w:2,d:1,kat:'a',d_:1,l:1,f(g){g.b(0,.02,-.3,1.8,.08,.12,MD);for(let i=0;i<4;i++){const x=-.68+i*.45;for(const z of[-.18,.3])g.z(x,.17,z,.16,.16,.03,'#22262c',14,[0,0,Math.PI/2]);g.b(x,.24,.06,.03,.04,.46,TU);g.b(x,.3,.26,.03,.26,.03,TU);g.b(x,.54,.24,.28,.03,.03,'#22262c');g.b(x,.3,-.1,.1,.18,.05,MD,.02)}g.b(.88,0,-.35,.16,.9,.1,TU,.03);g.b(.88,.6,-.29,.12,.16,.01,'#dff6fb')}},
  c_lad:{n:'E-Ladestation',k:1500,w:2,d:1,kat:'a',d_:1,l:0,f(g){g.b(0,0,.05,1.9,.015,.8,'#5fa04c');for(const x of[-.5,.5]){g.b(x,0,-.36,.3,.95,.2,'#f4f7f8',.05);g.b(x,.6,-.25,.2,.2,.01,'#1f3f6f');g.b(x,.68,-.24,.05,.08,.01,'#7dff9a')}g.b(-.5,.12,.12,.7,.26,.5,'#dfe4e9',.07)}},
  c_pr:{n:'Park and Ride',k:2600,w:3,d:2,kat:'a',d_:1,l:0,f(g){g.b(0,0,0,2.9,.015,1.9,'#6e737c');for(let i=0;i<4;i++)g.b(-1.4+i*.93,.016,.1,.04,.006,1.5,'#fff');for(const[x,f]of[[-.93,BL],[0,GE],[.93,'#f4f4f2']]){g.b(x,.13,.1,.62,.26,1.3,f,.08);g.b(x,.36,.05,.54,.22,.75,'#26313d',.07);for(const z of[-.35,.5])g.b(x,.0,z,.64,.2,.2,'#22262c',.02)}g.b(-1.4,0,-.85,.05,1.4,.05,ME);g.b(-1.4,.95,-.85,.5,.42,.04,BL,.03);g.b(-1.4,1.06,-.825,.34,.2,.01,'#fff',.02)}}});
-const teilK=()=>{const n=t=>S.d.reduce((a,i)=>a+(i.t==t),0);return Math.min(.16,n('c_mob')*.02+n('c_velo')*.015+n('c_lad')*.006+(bhfDa()?n('c_pr')*.03:0))},busK=()=>Math.min(.05,S.str.reduce((a,s)=>a+(s.bs?.015:0),0));
+const teilK=()=>{const n=t=>S.d.reduce((a,i)=>a+(i.t==t),0);return Math.min(.16,n('c_mob')*.02+n('c_velo')*.015+n('c_lad')*.006)+ppWirk()},busK=()=>Math.min(.05,S.str.reduce((a,s)=>a+(s.bs?.015:0),0));
 const chGeld=()=>S.str.reduce((a,s)=>a+(s.ra?85:0)+(s.bl?18:0),0);
 
 /* ================= Post- und Warenlogistik =================

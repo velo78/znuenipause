@@ -7,11 +7,11 @@ function wegVon(a,b){const k=a+','+b;if(wegC.has(k))return wegC.get(k);const v=n
 const nurWeg=h=>{const[a,b]=hausTuer(h);if(strBei(a,b))return null;const w=wegVon(a,b);return w.f?null:w};
 /* Fahrt auf dem Fussweg */
 const pfadLinie=(a,w)=>{const P=[[a.X,a.Z],...w.P.map(([x,z])=>[x+.5,z+.5])],l=[0];for(let i=1;i<P.length;i++)l.push(l[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));return{P,l}};
-function pfadStart(a,w,art){a.pf={...pfadLinie(a,w),art,G:w.G,s:0,w:0,warte:0};if(art=='raus')a.pf.s=a.pf.l.at(-1)}
+function pfadStart(a,w,art){a.pf={...pfadLinie(a,w),art,G:w.G,park:w.park,ph:w.ph,s:0,w:0,warte:0};if(art=='raus')a.pf.s=a.pf.l.at(-1)}
 function pfadTakt(a,dt){const p=a.pf,L=p.l.at(-1),ruck=p.art!='hin'&&p.art!='heim',ort=s=>{s=clamp(s,0,L);let i=1;while(i<p.l.length-1&&p.l[i]<s)i++;const t=(s-p.l[i-1])/((p.l[i]-p.l[i-1])||1),A=p.P[i-1],C=p.P[i];return[A[0]+(C[0]-A[0])*t,A[1]+(C[1]-A[1])*t]};if(vorf?.a==a&&!vorf.da)vorf.z=Math.min(vorf.z,48);
  if(p.warte>0){p.warte-=dt;if(p.warte<=0)p.art='zur'}else{const[vx,vz]=ort(p.s+(ruck?-1.6:1.6));/* für Leute kurz anhalten */const mensch_=leute.concat(passanten).some(o=>o.da&&!o.e&&Math.hypot(o.x-vx,o.z-vz)<.7);if(mensch_&&p.w<1.4)p.w+=dt;else{if(!mensch_)p.w=0;p.s+=(ruck?-1:1)*2.6*dt}}
  if(p.art=='hin'&&p.s>=L-.4&&!p.warte){p.s=L-.4;p.warte=6;if(vorf?.a==a)vorf.da=5}
- if(p.art=='heim'&&p.s>=L){torPark(p.G,a,0);wegF(a);return}
+ if(p.art=='heim'&&p.s>=L){if(p.park)return ppDa(a);if(p.ph)ppPhDa(p.ph);torPark(p.G,a,0);wegF(a);return}
  if(ruck&&p.s<=0){a.pf=null;a.geist=2.5;return}
  const[x,z]=ort(p.s),h=.5,A=ort(p.s-h),C=ort(p.s+h);a.X=x;a.Z=z;if(p.art=='raus'){/* vorwärts hinaus */const w=Math.atan2(-(A[1]-C[1]),A[0]-C[0]);drehA(a,w,dt)}else drehA(a,Math.atan2(-(C[1]-A[1]),C[0]-A[0]),dt);a.m.position.set(x,.17,z);a.m.rotation.y=a.w;a.m.visible=true}
 const drehA=(a,w,dt)=>{let d=w-a.w;d=Math.atan2(Math.sin(d),Math.cos(d));a.w+=d*Math.min(1,dt*7)};
