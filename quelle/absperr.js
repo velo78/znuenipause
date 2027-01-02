@@ -1,0 +1,27 @@
+/* ================= Strecke absperren: Absperrband auf beiden Seiten, niemand kommt durch =================
+   evZ alle Felder der Strecke, evZr dazu das Veloband daneben (nur für Velos), evU Übergänge, die zwischen den Läufen offen sind
+   evZu 0 frei, 1 gesperrt, 2 Pause zwischen zwei Läufen */
+const evZ=new Set(),evZr=new Set(),evU=new Set();let evZu=0,evUL=[],evBd=[],evBM=null,evBK='',evFc=new Map(),evIchT=0;
+function bandWeg(){evZ.clear();evZr.clear();evU.clear();evUL=[];evBd=[];evZu=0;evFc.clear();evBK='';if(evBM){sz.remove(evBM);evBM.geometry.dispose();evBM=null}bildNeu=3}
+/* aus evSperre(): P sind die Felder der Strecke, mit Auslauf */
+function bandPlan(e,P){bandWeg();if(!e)return;const offen=e.ven?.str=='auf',n=P.length,ofS=n>1?P[0]:0;for(const i of evW)evZ.add(i);for(const i of P)if(!unterG[i]&&!(offen&&code[i]==1))evZ.add(i);for(const i of evZ){evZr.add(i);if(code[i]==1)for(const d of[-1,1,-B,B])if(vwG.has(i+d))evZr.add(i+d)}
+ /* Übergänge: Fussgängerstreifen, sonst etwa alle zwölf Felder, wo man auf beiden Seiten gehen kann */
+ const frei=j=>j>=0&&j<B*T&&!S.z[j]&&!blk[j]&&!evZ.has(j)&&kost[j]>0,zeb=new Set(S.zb);let seit=6;for(let k=1;k<n-1;k++){const i=P[k],d=P[k+1]-i;seit++;if(!evZ.has(i)||P[k]-P[k-1]!=d||seit<5)continue;const q=Math.abs(d)==1?B:1,L=[i];let a=i-q,b=i+q;while(evZ.has(a)&&L.length<7){L.push(a);a-=q}while(evZ.has(b)&&L.length<7){L.push(b);b+=q}if(L.length>6||!frei(a)||!frei(b))continue;if(seit<12&&!L.some(j=>zeb.has(j)))continue;seit=0;for(const j of L)evU.add(j);evUL.push({i,q:q==1,a,b})}
+ /* Ränder der Strecke als Bandstücke. Am Start und im Zielraum bleibt Platz fürs Feld */
+ const N=rnLinie(e),nah=[];{const t=Math.min(N.L*.3,Math.max(...rnHeats(e).map(h=>h.L.length),8)/(e.a=='lauf'?9:5)*(e.a=='lauf'?.42:1.1)+2);for(let s=0;s<=t;s+=1){const o=rnOrt(N,e.k?(N.L+.6-s)%N.L:s);nah.push([o.x,o.z,2.6])}const z=rnOrt(N,e.k?.6:N.L);nah.push([z.x+z.dx*1.6,z.z+z.dz*1.6,2.2],[z.x,z.z,1.6])}
+ const K_=new Map();for(const i of evZ){const x=i%B,z=i/B|0;for(let d=0;d<4;d++){const X=x+DX[d],Z=z+DZ[d],j=Z*B+X;if(!drin(X,Z)||evZ.has(j)||S.z[j]||code[j]==1&&code[i]==1)continue;const mx=x+.5+DX[d]*.54,mz=z+.5+DZ[d]*.54;if(nah.some(q=>Math.hypot(q[0]-mx,q[1]-mz)<q[2]))continue;const quer=!!DX[d],tor=evU.has(i)&&evUL.some(u=>u.a==j||u.b==j);/* gleiche Linie zusammenhängen */const k=(quer?'x'+mx.toFixed(2):'z'+mz.toFixed(2))+(tor?'t':'');(K_.get(k)||K_.set(k,[]).get(k)).push([quer?z:x,quer?mx:mz,quer,tor])}}
+ for(const L of K_.values()){L.sort((a,b)=>a[0]-b[0]);let s=0;for(let k=1;k<=L.length;k++)if(k==L.length||L[k][0]!=L[k-1][0]+1||k-s>=3){evBd.push({u0:L[s][0],u1:L[k-1][0]+1,c:L[s][1],q:L[s][2],tor:L[s][3]});s=k}}}
+/* Pfosten und rot-weisses Band, leicht durchhängend. An Übergängen hängt es in den Pausen am Pfosten */
+function bandBild(){const k=evWK+evZu;if(k==evBK)return;evBK=k;if(evBM){sz.remove(evBM);evBM.geometry.dispose();evBM=null}bildNeu=3;if(!evBd.length||!evZu)return;const g=new Geo(),pf=new Set(),pos=(b,u)=>b.q?[b.c,u]:[u,b.c],post=(b,u,f)=>{const[x,z]=pos(b,u),k=x.toFixed(1)+','+z.toFixed(1);if(pf.has(k))return;pf.add(k);g.b(x,.1,z,.045,.62,.045,f||'#e8730c');g.b(x,.1,z,.17,.04,.17,'#3a4048')};
+ for(const b of evBd){const l=b.u1-b.u0;post(b,b.u0,b.tor&&'#ffd23e');post(b,b.u1,b.tor&&'#ffd23e');if(b.tor&&evZu==2){for(let n=0;n<3;n++){const[x,z]=pos(b,b.u0+.05);g.b(x,.24+n*.13,z,b.q?.02:.06,.13,b.q?.06:.02,n%2?'#ffffff':'#d5232b')}continue}const m=Math.round(l*4);for(let n=0;n<m;n++){const t=(n+.5)/m,y=.6-Math.sin(t*Math.PI)*.045*l,[x,z]=pos(b,b.u0+l*t);g.b(x,y,z,b.q?.014:l/m+.004,.075,b.q?l/m+.004:.014,n%2?'#ffffff':'#d5232b')}}
+ evBM=netz(g.fertig(),mAus,true,false);sz.add(evBM)}
+/* je Schritt: wird gerade gelaufen, oder ist Pause? Kurz vor dem Start ist wieder alles zu */
+function bandTakt(){const e=evZ.size?evSperrE():null,z=!e?0:rnA||zeitV(uhr)>(e.hr?.length?e.hn??e.h:e.h)-.07?1:2;if(z!=evZu){evZu=z;evFc.clear()}bandBild()}
+const evBlock=(j,rad)=>(rad?evZr:evZ).has(j)&&!(evZu==2&&evU.has(j));
+/* Wegfeld, das um die Strecke herum oder zu einem offenen Übergang führt */
+function evUm(j,rad){const k=j+(rad?'r':'');if(evFc.has(k))return evFc.get(k);if(evFc.size>140)evFc.clear();const Z=rad?evZr:evZ,A=rad?kV:blk,alt=[];for(const i of Z)if(evBlock(i,rad)&&i!=j){alt.push([i,A[i]]);A[i]=rad?0:1}let f;try{f=rad?feldV([j]):feldG([j])}finally{for(const[i,v]of alt)A[i]=v}for(const[i]of alt)f[i]=65535;evFc.set(k,f);return f}
+/* aus gang(): i hier, o nächstes Feld. 1 = stehen bleiben, 2 = anderer Weg gefunden, neu schauen */
+function bandHalt(p,G,i,o,dt){if(!evZu||p.e||!evBlock(o,G.rad)||evBlock(i,G.rad))return 0;const t=T0;if(G.bv!=evZu||t>(G.bt||0)){G.bv=evZu;G.bt=t+zuf(.8,1.4);let f=evUm(G.j,G.rad);if(f[i]<65535){G.f=f;return 2}if(G.rad){/* kein Veloweg aussen herum: absteigen und zu Fuss weiter */f=evUm(G.j,0);if(f[i]<65535||!evBlock(o,0)){G.rad=0;G.f=f[i]<65535?f:feld(G.j);return 2}}}
+ if(!G.w_){G.w_=1;G.tu=p.tut;if(!p.ich&&p!==ichF)p.tut='wartet am Absperrband';else if(T0>evIchT){evIchT=T0+6;tipp('Die Strecke ist gesperrt. Zwischen den Läufen öffnen die Übergänge',2600)}}p.pose='steh';const b=Math.atan2(o%B+.5-p.x,(o/B|0)+.5-p.z);let w=b-p.blick;w=Math.atan2(Math.sin(w),Math.cos(w));p.blick+=w*Math.min(1,dt*6);return 1}
+/* Quert eine gerade Strecke das Band? */
+const bandQuer=(x,z,a,b)=>{if(!evZu||evZ.has((z|0)*B+(x|0)))return false;const n=Math.ceil(Math.hypot(a-x,b-z)*3);for(let k=1;k<=n;k++){const X=x+(a-x)*k/n|0,Z=z+(b-z)*k/n|0;if(evZ.has(Z*B+X))return true}return false};
